@@ -1,9 +1,17 @@
-# 換表資料 Android V0.1c
+# 換表資料 Android V0.1d
 
-覆蓋 android/ 與 .github/workflows/android-build.yml。保留既有 Google 後端 V0.1b-fix1、PWA 和 pages.yml。
+覆蓋 android/ 與 .github/workflows/android-build.yml。保留目前 Google 後端 V0.1b-fix1、PWA 和 pages.yml。Package ID 不變。更新前請備份施工紀錄；debug 簽章可能不相容。
 
-- AMI launcher icon、App 名稱換表資料；package ID 不變。
-- 三頁切換保留未儲存表單。辨識摘要與可收合診斷，右側11格顯示實際 OCR 裁切條。
-- 設定 QR 相容 PWA 的 MeterScan-Exchange connection_config v1 JSON（endpoint、uploadKey），掃描後帶入欄位，按儲存才生效。勿公開 QR 或金鑰。
-- Kotlin BOM 1.8.22，保留原有辨識與資料驗證。
-- 尚未實際編譯或手機測試。更新前備份資料，debug 簽章可能不同。
+## 設定
+- 預設區處碼獨立儲存，不必設定連線才能修改。掃描回報顯示目前預設區處及本案區處；後者只供九碼短電號使用，儲存下一筆後恢復預設。
+- 新增施工人員姓名／代號，啟用／停用，掃描頁下拉選擇，原有紀錄保留。
+- Apps Script URL、金鑰、測試連線；部署 QR 產生、拍照／圖片匯入、JSON 貼上及檔案匯入匯出；本機設備識別碼。QR 相容 MeterScan-Exchange connection_config v1，禁止公開明文金鑰。
+- QR 解碼採 ML Kit，失敗時 ZXing QR 備援；設定匯入只帶入欄位，須確認並儲存才生效。
+
+## 電號
+- 九碼帶連字號 (例如 01-2345-67-8) 加本案兩碼區處；完整 11 碼不覆寫前兩碼。缺檢算號不接受。
+- 右側 11 格幾何定位沿用，逐格灰階、去邊界、字形比例正規化，顯示實際送入 OCR 的裁切條。只接受 11 位純數字（去除空白及格線分隔符），不自動將 O/I 等猜成數字。手動定位仍可用。
+- ML Kit 沒有數字白名單，本版以後處理嚴格篩選。未完整移植原 PWA 的 14 格備援定位。單張拍照，不使用連續辨識。
+
+## 驗證與限制
+Java 純邏輯測試：原解析 10、指數 30、設定／表格解析 17；未在 Android SDK 編譯，未手機實測，不能保證辨識成功率。ZXing core 3.5.3 為新增依賴。Google 後端欄位、金鑰及資料庫格式不變。
