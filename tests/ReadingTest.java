@@ -1,0 +1,3 @@
+package com.meterscan.exchange;
+import java.util.*;
+class ReadingTest {public static void main(String[] args){int n=0;for(String tariff:Rules.TARIFFS)for(boolean reactive:new boolean[]{false,true}){Set<String> active=Rules.activeReadings(tariff,reactive);Map<String,String> m=new HashMap<>();for(String c:Rules.READING_CODES)for(boolean old:new boolean[]{true,false})m.put(Rules.readingKey(c,old),active.contains(c)?old?"0123.4":"00000":"");assert Rules.readingError(tariff,reactive,m).isEmpty();n++;for(String c:Rules.READING_CODES){String k=Rules.readingKey(c,true),prev=m.get(k);m.put(k,active.contains(c)?"":"1");assert !Rules.readingError(tariff,reactive,m).isEmpty();n++;m.put(k,prev);}}System.out.println(n+" reading assertions passed");}}
